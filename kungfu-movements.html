@@ -44,6 +44,17 @@ meta:
             width: 24px;
             display: inline-block;
         }
+
+        .audio-btn {
+            font-size: 1.2em;
+            padding: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .audio-btn.playing {
+            opacity: 0.4;
+        }
     </style>
 
     <!-- Header -->
@@ -58,6 +69,7 @@ meta:
             <select id="filter-type" class="block w-full p-2 border border-gray-300 rounded"></select>
         </div>
         <p class="text-sm text-gray-600 mt-2">Look for the 📷 icon and click on the row to view movement images</p>
+        <p class="text-sm text-gray-600 mb-2">Tap the 🔊 icon to hear the Cantonese pronunciation</p>
 
         <table class="table-auto w-full bg-white shadow-md rounded-lg">
             <thead class="bg-gray-200">
@@ -98,39 +110,39 @@ meta:
                     <td class="border px-4 py-2">jaap sau</td>
                     <td class="border px-4 py-2">zhá shǒu</td>
                 </tr>
-                <tr class="movement-row" data-type="Elbow 肘">
+                <tr class="movement-row" data-type="Elbow 踭">
                     <td class="border px-4 py-2 text-center"></td>
-                    <td class="border px-4 py-2">Elbow 肘</td>
-                    <td class="border px-4 py-2">擔肘</td>
-                    <td class="border px-4 py-2">daam zau</td>
+                    <td class="border px-4 py-2">Elbow 踭</td>
+                    <td class="border px-4 py-2">擔踭</td>
+                    <td class="border px-4 py-2">daam zaang</td>
                     <td class="border px-4 py-2">dān zhǒu</td>
                 </tr>
-                <tr class="movement-row" data-type="Elbow 肘">
+                <tr class="movement-row" data-type="Elbow 踭">
                     <td class="border px-4 py-2 text-center"></td>
-                    <td class="border px-4 py-2">Elbow 肘</td>
-                    <td class="border px-4 py-2">包肘</td>
-                    <td class="border px-4 py-2">baau zau</td>
+                    <td class="border px-4 py-2">Elbow 踭</td>
+                    <td class="border px-4 py-2">包踭</td>
+                    <td class="border px-4 py-2">baau zaang</td>
                     <td class="border px-4 py-2">bāo zhǒu</td>
                 </tr>
-                <tr class="movement-row" data-type="Elbow 肘">
+                <tr class="movement-row" data-type="Elbow 踭">
                     <td class="border px-4 py-2 text-center"></td>
-                    <td class="border px-4 py-2">Elbow 肘</td>
-                    <td class="border px-4 py-2">扱肘</td>
-                    <td class="border px-4 py-2">haap zau</td>
+                    <td class="border px-4 py-2">Elbow 踭</td>
+                    <td class="border px-4 py-2">扱踭</td>
+                    <td class="border px-4 py-2">kap zaang</td>
                     <td class="border px-4 py-2">xī zhǒu</td>
                 </tr>
-                <tr class="movement-row" data-type="Elbow 肘">
+                <tr class="movement-row" data-type="Elbow 踭">
                     <td class="border px-4 py-2 text-center"></td>
-                    <td class="border px-4 py-2">Elbow 肘</td>
-                    <td class="border px-4 py-2">拋肘</td>
-                    <td class="border px-4 py-2">paau zau</td>
+                    <td class="border px-4 py-2">Elbow 踭</td>
+                    <td class="border px-4 py-2">拋踭</td>
+                    <td class="border px-4 py-2">paau zaang</td>
                     <td class="border px-4 py-2">pāo zhǒu</td>
                 </tr>
-                <tr class="movement-row" data-type="Elbow 肘">
+                <tr class="movement-row" data-type="Elbow 踭">
                     <td class="border px-4 py-2 text-center"></td>
-                    <td class="border px-4 py-2">Elbow 肘</td>
-                    <td class="border px-4 py-2">頂肘</td>
-                    <td class="border px-4 py-2">ding zau</td>
+                    <td class="border px-4 py-2">Elbow 踭</td>
+                    <td class="border px-4 py-2">頂踭</td>
+                    <td class="border px-4 py-2">ding zaang</td>
                     <td class="border px-4 py-2">dǐng zhǒu</td>
                 </tr>
                 <tr class="movement-row" data-type="Fist 拳">
@@ -193,7 +205,7 @@ meta:
                     <td class="border px-4 py-2 text-center"></td>
                     <td class="border px-4 py-2">Fist 拳</td>
                     <td class="border px-4 py-2">扱搥</td>
-                    <td class="border px-4 py-2">haap ceoi</td>
+                    <td class="border px-4 py-2">kap ceoi</td>
                     <td class="border px-4 py-2">xī chuí</td>
                 </tr>
                 <tr class="movement-row" data-type="Fist 拳">
@@ -242,14 +254,14 @@ meta:
                     <td class="border px-4 py-2 text-center"></td>
                     <td class="border px-4 py-2">Fist 拳</td>
                     <td class="border px-4 py-2">劈搥</td>
-                    <td class="border px-4 py-2">pik ceoi</td>
+                    <td class="border px-4 py-2">pek ceoi</td>
                     <td class="border px-4 py-2">pī chuí</td>
                 </tr>
                 <tr class="movement-row" data-type="Kick 腳">
                     <td class="border px-4 py-2 text-center"></td>
                     <td class="border px-4 py-2">Kick 腳</td>
                     <td class="border px-4 py-2">釘腳</td>
-                    <td class="border px-4 py-2">ding goek</td>
+                    <td class="border px-4 py-2">deng goek</td>
                     <td class="border px-4 py-2">dīng jiǎo</td>
                 </tr>
                 <tr class="movement-row" data-type="Kick 腳">
@@ -305,7 +317,7 @@ meta:
                     <td class="border px-4 py-2 text-center"></td>
                     <td class="border px-4 py-2">Palm 掌</td>
                     <td class="border px-4 py-2">抱排掌</td>
-                    <td class="border px-4 py-2">bou paai zoeng</td>
+                    <td class="border px-4 py-2">pou paai zoeng</td>
                     <td class="border px-4 py-2">bào pái zhǎng</td>
                 </tr>
                 <tr class="movement-row" data-type="Palm 掌">
@@ -326,7 +338,7 @@ meta:
                     <td class="border px-4 py-2 text-center"></td>
                     <td class="border px-4 py-2">Palm 掌</td>
                     <td class="border px-4 py-2">冚掌</td>
-                    <td class="border px-4 py-2">ham zoeng</td>
+                    <td class="border px-4 py-2">kam zoeng</td>
                     <td class="border px-4 py-2">hǎn zhǎng</td>
                 </tr>
                 <tr class="movement-row" data-type="Stance 馬步">
@@ -347,7 +359,7 @@ meta:
                     <td class="border px-4 py-2 text-center"></td>
                     <td class="border px-4 py-2">Stance 馬步</td>
                     <td class="border px-4 py-2">圈馬</td>
-                    <td class="border px-4 py-2">kyun maa</td>
+                    <td class="border px-4 py-2">hyun maa</td>
                     <td class="border px-4 py-2">quān mǎ</td>
                 </tr>
                 <tr class="movement-row" data-type="Stance 馬步">
@@ -375,7 +387,7 @@ meta:
                     <td class="border px-4 py-2 text-center"></td>
                     <td class="border px-4 py-2">Stance 馬步</td>
                     <td class="border px-4 py-2">麒麟馬</td>
-                    <td class="border px-4 py-2">kei lin maa</td>
+                    <td class="border px-4 py-2">kei leon maa</td>
                     <td class="border px-4 py-2">qí lín mǎ</td>
                 </tr>
                 <tr class="movement-row" data-type="Stance 馬步">
@@ -387,6 +399,7 @@ meta:
                 </tr>
             </tbody>
         </table>
+        <p class="text-xs text-gray-500 mt-4">Cantonese audio generated with <a href="https://github.com/hon9kon9ize/JyutVoice" class="underline" target="_blank" rel="noopener">JyutVoice</a> by hon9kon9ize</p>
     </main>
 
     <div id="moveModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
@@ -421,7 +434,7 @@ meta:
                 '拋搥': 'assets/images/moves/06-PaauCeoi.webp',
                 '扱搥': 'assets/images/moves/07-HaapCeoi.webp',
                 '標搥': 'assets/images/moves/08-BiuCeoi.webp',
-                '頂肘': 'assets/images/moves/09-DingZau.webp',
+                '頂踭': 'assets/images/moves/09-DingZau.webp',
                 '撞搥': 'assets/images/moves/10-ZongCeoi.webp',
                 '陰插搥': 'assets/images/moves/11-JamCaapCeoi.webp',
                 '陽插搥': 'assets/images/moves/12-JoengCaapCeoi.webp',
@@ -433,6 +446,62 @@ meta:
                 '偷馬': 'assets/images/moves/tau-maa.png',
                 '麒麟馬': 'assets/images/moves/kei-lin-maa.png',
             };
+
+            const moveAudio = {
+                '穿手': 'assets/audio/movements/cyun-sau.mp3',
+                '擒拿': 'assets/audio/movements/kam-naa.mp3',
+                '擸手': 'assets/audio/movements/laap-sau.mp3',
+                '閘手': 'assets/audio/movements/jaap-sau.mp3',
+                '擔踭': 'assets/audio/movements/daam-zaang.mp3',
+                '包踭': 'assets/audio/movements/baau-zaang.mp3',
+                '扱踭': 'assets/audio/movements/kap-zaang.mp3',
+                '拋踭': 'assets/audio/movements/paau-zaang.mp3',
+                '頂踭': 'assets/audio/movements/ding-zaang.mp3',
+                '掛搥': 'assets/audio/movements/gwaa-ceoi.mp3',
+                '捎搥': 'assets/audio/movements/saau-ceoi.mp3',
+                '插搥': 'assets/audio/movements/caap-ceoi.mp3',
+                '搶眼搥': 'assets/audio/movements/coeng-ngaan-ceoi.mp3',
+                '陽插搥': 'assets/audio/movements/joeng-caap-ceoi.mp3',
+                '陰插搥': 'assets/audio/movements/jam-caap-ceoi.mp3',
+                '扭插搥': 'assets/audio/movements/nau-caap-ceoi.mp3',
+                '拋搥': 'assets/audio/movements/paau-ceoi.mp3',
+                '扱搥': 'assets/audio/movements/kap-ceoi.mp3',
+                '標搥': 'assets/audio/movements/biu-ceoi.mp3',
+                '撞搥': 'assets/audio/movements/zong-ceoi.mp3',
+                '鞭搥': 'assets/audio/movements/bin-ceoi.mp3',
+                '盤橋': 'assets/audio/movements/pun-kiu.mp3',
+                '捆橋': 'assets/audio/movements/kwan-kiu.mp3',
+                '千字': 'assets/audio/movements/cin-zi.mp3',
+                '劈搥': 'assets/audio/movements/pek-ceoi.mp3',
+                '釘腳': 'assets/audio/movements/deng-goek.mp3',
+                '正撐腳': 'assets/audio/movements/zing-caang-goek.mp3',
+                '側撐腳': 'assets/audio/movements/zak-caang-goek.mp3',
+                '後撐腳': 'assets/audio/movements/hau-caang-goek.mp3',
+                '披手': 'assets/audio/movements/pei-sau.mp3',
+                '拋掌': 'assets/audio/movements/paau-zoeng.mp3',
+                '撐掌': 'assets/audio/movements/caang-zoeng.mp3',
+                '蝶掌': 'assets/audio/movements/dip-zoeng.mp3',
+                '抱排掌': 'assets/audio/movements/pou-paai-zoeng.mp3',
+                '撻掌': 'assets/audio/movements/taat-zoeng.mp3',
+                '虎爪': 'assets/audio/movements/fu-zaau.mp3',
+                '冚掌': 'assets/audio/movements/kam-zoeng.mp3',
+                '四平馬': 'assets/audio/movements/sei-ping-maa.mp3',
+                '吊馬': 'assets/audio/movements/diu-maa.mp3',
+                '圈馬': 'assets/audio/movements/hyun-maa.mp3',
+                '拐馬': 'assets/audio/movements/gwaai-maa.mp3',
+                '偷馬': 'assets/audio/movements/tau-maa.mp3',
+                '跪馬': 'assets/audio/movements/gwai-maa.mp3',
+                '麒麟馬': 'assets/audio/movements/kei-leon-maa.mp3',
+                '子午馬': 'assets/audio/movements/zi-ng-maa.mp3',
+            };
+            const player = new Audio();
+            let playingBtn = null;
+            const clearPlaying = () => {
+                if (playingBtn) playingBtn.classList.remove('playing');
+                playingBtn = null;
+            };
+            player.addEventListener('ended', clearPlaying);
+            player.addEventListener('error', clearPlaying);
 
             // Generate unique filter options
             const types = new Set(['all']);
@@ -479,11 +548,33 @@ meta:
                 }
             });
 
+            // Add audio buttons
+            rows.forEach(row => {
+                const chineseName = row.querySelector('td:nth-child(3)').textContent;
+                const audioSrc = moveAudio[chineseName];
+                if (!audioSrc) return;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'audio-btn';
+                btn.textContent = '🔊';
+                btn.setAttribute('aria-label', `Play Cantonese pronunciation of ${chineseName}`);
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    clearPlaying();
+                    playingBtn = btn;
+                    btn.classList.add('playing');
+                    player.src = audioSrc;
+                    // Rejects when a quicker tap interrupts this clip; only clear if this button is still the active one
+                    player.play().catch(() => { if (playingBtn === btn) clearPlaying(); });
+                });
+                row.querySelector('td:nth-child(4)').appendChild(btn);
+            });
+
             // Update row click handler to use new column structure
             rows.forEach(row => {
                 row.addEventListener('click', () => {
                     const chineseName = row.querySelector('td:nth-child(3)').textContent;
-                    const cantonese = row.querySelector('td:nth-child(4)').textContent;
+                    const cantonese = row.querySelector('td:nth-child(4)').firstChild.textContent;
 
                     if (moveImages[chineseName]) {
                         modalTitle.textContent = `${chineseName} (${cantonese})`;
