@@ -55,6 +55,15 @@ meta:
         .audio-btn.playing {
             opacity: 0.4;
         }
+
+        /* Phones: smaller table headers so the Cantonese / Mandarin labels don't widen the table */
+        @media (max-width: 639px) {
+            .compact-th {
+                font-size: 0.75rem;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+        }
     </style>
 
     <!-- Header -->
@@ -74,11 +83,11 @@ meta:
         <table class="table-auto w-full bg-white shadow-md rounded-lg">
             <thead class="bg-gray-200">
                 <tr>
-                    <th class="px-4 py-2 w-8"></th>
-                    <th class="px-4 py-2 text-left">Type</th>
-                    <th class="px-4 py-2 text-left">Chinese</th>
-                    <th class="px-4 py-2 text-left">Yue</th>
-                    <th class="px-4 py-2 text-left">PTH</th>
+                    <th class="px-4 py-2 w-8 compact-th"></th>
+                    <th class="px-4 py-2 text-left compact-th">Type</th>
+                    <th class="px-4 py-2 text-left compact-th">Chinese</th>
+                    <th class="px-4 py-2 text-left compact-th">Cantonese</th>
+                    <th class="px-4 py-2 text-left compact-th">Mandarin</th>
                 </tr>
             </thead>
             <tbody>
