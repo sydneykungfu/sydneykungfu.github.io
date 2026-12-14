@@ -224,9 +224,42 @@ meta:
       <p class="text-lg mb-6 max-w-2xl mx-auto">
         Whether you're a parent looking for kids kung fu near Marsfield, Waitara, or the North Shore — or a centre director looking for a qualified, insured childcare incursion — we'd love to hear from you.
       </p>
-      <p class="text-lg mb-4">📧 <strong>Email:</strong> <a href="mailto:angus@sydneykungfu.au" class="text-blue-600">angus@sydneykungfu.au</a></p>
-      <p class="text-lg mb-4">📱 <strong>Text / WhatsApp:</strong> <a href="https://wa.me/61491703514" class="text-blue-600" target="_blank">+61 491 703 514</a></p>
+      {%- capture wa_text -%}Hi Sifu Angus, I'm enquiring about Preschool Kung Fu{%- endcapture -%}
+      {%- capture email_body -%}Hi Sifu Angus,
+
+I'm enquiring about Preschool Kung Fu.
+
+Centre name (if a centre):
+Suburb:
+Number of children / ages:
+Best way and time to reach me:
+
+Thanks{%- endcapture -%}
+      {%- capture contact_buttons -%}
+      <div class="grid grid-cols-3 gap-2 max-w-md mx-auto">
+        <a href="tel:+61491703514" class="contact-btn">📞 Call</a>
+        <a href="https://wa.me/61491703514?text={{ wa_text | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" class="contact-btn contact-btn--wa">WhatsApp</a>
+        <a href="mailto:angus@sydneykungfu.au?subject={{ 'Preschool Kung Fu enquiry' | url_encode | replace: '+', '%20' }}&amp;body={{ email_body | url_encode | replace: '+', '%20' }}" class="contact-btn">✉️ Email</a>
+      </div>
+      {%- endcapture -%}
+      {{ contact_buttons }}
+      <p class="text-sm text-gray-600 mt-4">
+        0491 703 514 &middot; <span id="contact-email">angus@sydneykungfu.au</span>
+        <button type="button" id="copy-email" class="underline ml-1">Copy email</button>
+      </p>
     </div>
+    <script>
+      document.getElementById('copy-email').addEventListener('click', function () {
+        var btn = this;
+        var email = document.getElementById('contact-email');
+        navigator.clipboard.writeText(email.textContent).then(function () {
+          btn.textContent = 'Copied!';
+        }, function () {
+          // Clipboard blocked: select the address so the user can copy it themselves.
+          getSelection().selectAllChildren(email);
+        });
+      });
+    </script>
   </section>
 
   <!-- Local Discovery Section -->
@@ -236,9 +269,11 @@ meta:
       <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-6">
         Looking for martial arts for 3 to 5 year olds on Sydney's North Shore? We deliver daycare martial arts incursions and preschool Kung Fu sessions across Marsfield, Waitara, Ryde, Hornsby, Epping, Eastwood, and surrounding suburbs.
       </p>
-      <a href="#contact" class="bg-red-600 px-6 py-3 rounded text-white font-semibold hover:bg-red-700 inline-block">Enquire Today</a>
+      {{ contact_buttons }}
     </div>
   </section>
+
+  {% include sticky-cta.html primary="whatsapp" book_label="📞 Call" book_href="tel:+61491703514" note="Centre incursions &amp; preschool trials · Ages 3–5" wa_text="Hi Sifu Angus, I'm enquiring about Preschool Kung Fu" %}
 
 <script type="application/ld+json">
 {
