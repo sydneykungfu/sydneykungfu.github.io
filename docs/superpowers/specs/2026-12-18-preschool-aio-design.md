@@ -41,8 +41,8 @@ does not support it. The `llms.txt` entry is one vague sentence.
 | Council | Suburbs |
 |---|---|
 | Hornsby Shire | Hornsby, Waitara, Asquith, Thornleigh, Normanhurst, Pennant Hills, Cherrybrook, Beecroft |
-| City of Ryde | Marsfield, Ryde, Eastwood, North Ryde, Macquarie Park, West Ryde |
-| City of Parramatta (north) | Epping, Carlingford |
+| City of Ryde | Marsfield, Ryde, Eastwood, Denistone, North Ryde, Macquarie Park, West Ryde |
+| City of Parramatta | Epping, Carlingford, North Rocks, Telopea, Dundas Valley, Ermington, Melrose Park |
 | Ku-ring-gai | Wahroonga, Turramurra, Pymble, Gordon |
 | The Hills Shire | Castle Hill, Baulkham Hills, Kellyville, Bella Vista, Norwest, Rouse Hill, West Pennant Hills, Dural |
 
