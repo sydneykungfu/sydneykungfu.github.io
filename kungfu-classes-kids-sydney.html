@@ -33,26 +33,66 @@ meta:
     </div>
   </section>
 
-  <!-- Photo Section -->
+  <!-- Photo Slider -->
   <section class="py-8 bg-white">
-    <div class="container mx-auto px-6">
-      <div class="grid gap-6 md:grid-cols-2 max-w-3xl mx-auto">
-        <div class="aspect-square overflow-hidden rounded-lg shadow-md bg-gray-100">
+    <div class="container mx-auto px-6 text-center">
+      <div class="photo-slider photo-slider--wide">
+        <div class="photo-slider-track rounded-lg shadow-md" tabindex="0" role="region" aria-label="Kids Kung Fu class photos">
+          <img
+            src="assets/images/hero-images/kids-kung-fu-horse-stance-sydney.webp"
+            alt="Kids holding a Choy Lee Fut horse stance as Sifu Angus demonstrates on stage in a Sydney school hall"
+            width="1600" height="1200"
+          >
+          <img
+            src="assets/images/kids-kung-fu-punch-drill-sydney.webp"
+            alt="Sifu Angus correcting children's punch technique during a kids Kung Fu class in Sydney"
+            width="1200" height="995" loading="lazy"
+          >
+          <img
+            src="assets/images/kids-kung-fu-class-group-sydney.webp"
+            alt="Kids Kung Fu class group photo with Sifu Angus, children in green sashes striking fighting poses"
+            width="1200" height="900" loading="lazy"
+          >
           <img
             src="assets/images/hero-images/kid_class_square.webp"
             alt="Kids practising Kung Fu at Tse Academy Sydney"
-            class="w-full h-full object-cover"
+            width="875" height="875" loading="lazy"
           >
-        </div>
-        <div class="aspect-square overflow-hidden rounded-lg shadow-md bg-gray-100">
           <img
             src="assets/images/hero-images/kid-group-practice.webp"
             alt="Children learning self-defence in Kung Fu class Sydney"
-            class="w-full h-full object-cover"
+            width="1600" height="1598" loading="lazy"
           >
         </div>
+        <div class="photo-slider-dots">
+          <button type="button" aria-label="Show photo 1" aria-current="true"></button>
+          <button type="button" aria-label="Show photo 2" aria-current="false"></button>
+          <button type="button" aria-label="Show photo 3" aria-current="false"></button>
+          <button type="button" aria-label="Show photo 4" aria-current="false"></button>
+          <button type="button" aria-label="Show photo 5" aria-current="false"></button>
+        </div>
       </div>
+      <p class="text-sm text-gray-500 italic max-w-xl mx-auto">
+        * Children's faces are blurred to protect the privacy of every child and family.
+      </p>
     </div>
+    <script>
+      (function () {
+        var track = document.querySelector('.photo-slider-track');
+        var dots = document.querySelectorAll('.photo-slider-dots button');
+        dots.forEach(function (dot, i) {
+          dot.addEventListener('click', function () {
+            track.scrollTo({ left: i * track.clientWidth });
+          });
+        });
+        track.addEventListener('scroll', function () {
+          var current = Math.round(track.scrollLeft / track.clientWidth);
+          dots.forEach(function (dot, i) {
+            dot.setAttribute('aria-current', i === current);
+          });
+        }, { passive: true });
+      })();
+    </script>
   </section>
 
   <!-- Instagram Reel Section -->
