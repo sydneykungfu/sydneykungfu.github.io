@@ -9,12 +9,12 @@ meta:
   og:
     title: {{ page.title }}
     description: {{ page.meta.description }}
-    image: "https://sydneykungfu.au/assets/images/daycare-kungfu-class-square.PNG"
+    image: "https://sydneykungfu.au/assets/images/preschool-kung-fu-sydney-og.jpg"
     url: "https://sydneykungfu.au/preschool-kung-fu-sydney.html"
   twitter:
     title: {{ page.meta.og.title }}
     description: {{ page.meta.og.description }}
-    image: {{ page.meta.og.image }}
+    image: "https://sydneykungfu.au/assets/images/preschool-kung-fu-sydney-og.jpg"
 ---
 
   <!-- Hero Section -->
@@ -36,6 +36,50 @@ meta:
     </div>
   </section>
 
+  <!-- Photo Slider -->
+  <section class="py-10 bg-white">
+    <div class="container mx-auto px-6 text-center">
+      <div class="photo-slider">
+        <div class="photo-slider-track rounded-lg shadow-md" tabindex="0" role="region" aria-label="Preschool Kung Fu class photos">
+          <img
+            src="assets/images/preschool-kung-fu-balance-pose-sydney.webp"
+            alt="Sifu Angus teaching preschoolers a one-leg Kung Fu balance pose in a Sydney early learning centre (AI-generated illustration)"
+            width="1080" height="1350"
+          >
+          <img
+            src="assets/images/preschool-kung-fu-punch-class-sydney.webp"
+            alt="Preschool children practising a Kung Fu punch with Sifu Angus in a daycare classroom (AI-generated illustration)"
+            width="648" height="810" loading="lazy"
+          >
+        </div>
+        <div class="photo-slider-dots">
+          <button type="button" aria-label="Show photo 1" aria-current="true"></button>
+          <button type="button" aria-label="Show photo 2" aria-current="false"></button>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 italic max-w-xl mx-auto">
+        * Images are AI-generated for illustration purposes. No real children's photos are used — we respect the privacy of every child and family.
+      </p>
+    </div>
+    <script>
+      (function () {
+        var track = document.querySelector('.photo-slider-track');
+        var dots = document.querySelectorAll('.photo-slider-dots button');
+        dots.forEach(function (dot, i) {
+          dot.addEventListener('click', function () {
+            track.scrollTo({ left: i * track.clientWidth });
+          });
+        });
+        track.addEventListener('scroll', function () {
+          var current = Math.round(track.scrollLeft / track.clientWidth);
+          dots.forEach(function (dot, i) {
+            dot.setAttribute('aria-current', i === current);
+          });
+        }, { passive: true });
+      })();
+    </script>
+  </section>
+
   <!-- For Centres: At a Glance -->
   <section id="for-centres" class="py-10 bg-white">
     <div class="container mx-auto px-6">
@@ -49,20 +93,6 @@ meta:
           <li><strong>Book:</strong> call or WhatsApp Sifu Angus on <a href="tel:+61491703514" class="text-blue-600">0491 703 514</a>, or email <a href="mailto:angus@sydneykungfu.au" class="text-blue-600">angus@sydneykungfu.au</a>.</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- Photo Section -->
-  <section class="py-10 bg-white">
-    <div class="container mx-auto px-6 text-center">
-      <img
-        src="assets/images/daycare-kungfu-class-square.PNG"
-        alt="Preschool children enjoying a Kung Fu movement class in Sydney"
-        class="w-full max-w-xl mx-auto rounded-lg shadow-md mb-3"
-      >
-      <p class="text-sm text-gray-500 italic max-w-xl mx-auto">
-        * Image is AI-generated for illustration purposes. No real children's photos are used — we respect the privacy of every child and family.
-      </p>
     </div>
   </section>
 
@@ -343,7 +373,7 @@ Thanks{%- endcapture -%}
   "serviceType": "Childcare incursion: preschool martial arts and movement",
   "description": "Play-based Kung Fu incursion for children aged 3–5. We come to daycare and early learning centres in Hornsby Shire, City of Ryde, City of Parramatta, Ku-ring-gai and The Hills Shire. From $100 per session, quoted per centre.",
   "url": "https://sydneykungfu.au/preschool-kung-fu-sydney.html",
-  "image": "https://sydneykungfu.au/assets/images/daycare-kungfu-class-square.PNG",
+  "image": "https://sydneykungfu.au/assets/images/preschool-kung-fu-sydney-square.jpg",
   "provider": {
     "@type": "Organization",
     "name": "Tse Kung Fu Academy",

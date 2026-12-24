@@ -180,3 +180,53 @@ html {
   background: none;
   border: 0;
 }
+
+/* Swipeable photo slider (preschool page) */
+.photo-slider {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+.photo-slider-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.photo-slider-track::-webkit-scrollbar {
+  display: none;
+}
+.photo-slider-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.photo-slider-dots {
+  display: flex;
+  justify-content: center;
+}
+.photo-slider-dots button {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-slider-dots button::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+.photo-slider-dots button[aria-current="true"]::before {
+  background: #dc2626;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-slider-track {
+    scroll-behavior: auto;
+  }
+}
