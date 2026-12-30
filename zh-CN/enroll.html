@@ -24,33 +24,40 @@ meta:
       <a href="/zh-CN/enroll.html" class="text-blue-600 hover:underline">簡</a> |
       <a href="/enroll.html" class="text-blue-600 hover:underline">EN</a>
     </p>
-    <h1 class="text-3xl font-bold mb-6">悉尼功夫班 – 预约免费试课</h1>
+    <h1 class="text-3xl font-bold mb-4">悉尼功夫班 – 预约免费试课</h1>
 
-    <p class="text-lg mb-6">
-      谢氏武馆教授传统<strong>蔡李佛</strong>及<strong>蔡莫派</strong>（南少林）功夫，适合成人、儿童及家庭。课程每周六于马士菲公园、周二晚上于Hornsby举行——无需任何功夫基础。<strong>首课完全免费</strong>，无需提供付款资料。
+    <p class="text-lg mb-3">
+      传统蔡李佛功夫班，适合儿童、青年及成人，于Marsfield及Hornsby上课。无需任何功夫基础。<strong>首课免费</strong>，无需提供付款资料。
+    </p>
+    <p class="font-semibold mb-6">
+      亲子同日上课 · 每周二、周六，儿童班与成人班连续上课
     </p>
 
-    <div class="mb-8">
-      <div class="rounded-lg overflow-hidden aspect-square">
-        <div id="slideshow-track" class="flex h-full transition-transform duration-300 ease-in-out">
-          <img src="/assets/images/hero-images/kid_class_square.webp"
-               alt="悉尼马士菲儿童功夫班"
-               class="flex-shrink-0 w-full h-full object-cover"
-               width="875" height="875" fetchpriority="high">
-          <img src="/assets/images/hero-images/kids-kung-fu-punch-drill-sydney-square.webp"
-               alt="悉尼儿童功夫班室内练习冲拳"
-               class="flex-shrink-0 w-full h-full object-cover"
-               width="1000" height="1000" loading="lazy">
-          <img src="/assets/images/hero-images/adult_class_group_photo_aimodified.webp"
-               alt="悉尼成人功夫班"
-               class="flex-shrink-0 w-full h-full object-cover"
-               width="896" height="896" loading="lazy">
-        </div>
+    <!-- Mobile: form first. Desktop: photos first (.enroll-photos in styles.css) -->
+    <div class="flex flex-col">
+      <div>
+        <h2 id="enroll-form" class="text-2xl font-bold mb-4" style="scroll-margin-top: 5rem">预约免费试课</h2>
+
+        {% include enroll-wizard-zh-CN.html %}
       </div>
-      <div class="flex justify-center gap-3 mt-3" id="ss-dots">
-        <button class="w-2 h-2 rounded-full bg-red-600" aria-label="第一张"></button>
-        <button class="w-2 h-2 rounded-full bg-red-200" aria-label="第二张"></button>
-        <button class="w-2 h-2 rounded-full bg-red-200" aria-label="第三张"></button>
+
+      <div class="enroll-photos mb-8">
+        <div class="rounded-lg overflow-hidden aspect-square">
+          <div id="slideshow-track" class="flex h-full transition-transform duration-300 ease-in-out">
+            <img src="/assets/images/hero-images/tse-kung-fu-academy-students-sydney-square.webp"
+                 alt="谢师傅与成人及儿童学员于悉尼社区活动合照"
+                 class="flex-shrink-0 w-full h-full object-cover"
+                 width="1000" height="1000" fetchpriority="high">
+            <img src="/assets/images/hero-images/kids-kung-fu-punch-drill-sydney-square.webp"
+                 alt="悉尼儿童功夫班室内练习冲拳"
+                 class="flex-shrink-0 w-full h-full object-cover"
+                 width="1000" height="1000" loading="lazy">
+          </div>
+        </div>
+        <div class="flex justify-center gap-3 mt-3" id="ss-dots">
+          <button class="w-2 h-2 rounded-full bg-red-600" aria-label="第一张"></button>
+          <button class="w-2 h-2 rounded-full bg-red-200" aria-label="第二张"></button>
+        </div>
       </div>
     </div>
     <script>
@@ -70,10 +77,6 @@ meta:
         setInterval(function () { go(cur + 1); }, 3000);
       })();
     </script>
-
-    <h2 id="enroll-form" class="text-2xl font-bold mb-4" style="scroll-margin-top: 5rem">预约免费试课</h2>
-
-    {% include enroll-wizard-zh-CN.html %}
 
     <p class="mt-8 mb-2">
       <strong>私人班</strong> <a href="private-lesson.html" class="text-blue-600">了解上门私人班详情。</a>
