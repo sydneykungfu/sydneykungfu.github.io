@@ -1,0 +1,24 @@
+---
+layout: null
+permalink: /flyer/
+sitemap: false
+---
+{%- comment -%}
+  Printed flyer QR code target. GitHub Pages can't send a 302, so this page redirects in the browser.
+  To change the destination, edit the line below. No analytics here: enroll.html records the visit.
+{%- endcomment -%}
+{%- assign target = "https://sydneykungfu.au/enroll.html?utm_source=poster&utm_medium=qrcode&utm_campaign=202701" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Book a Free Trial Class | Tse Kung Fu Academy</title>
+  <script>location.replace({{ target | jsonify }});</script>
+  <meta http-equiv="refresh" content="0; url={{ target | escape }}">
+</head>
+<body>
+  <p><a href="{{ target | escape }}">Book your free trial class</a></p>
+</body>
+</html>

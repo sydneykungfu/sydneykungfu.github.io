@@ -139,7 +139,7 @@ function testTrialMail() {
     learnerName: 'Test Trial',
     contactNo: '0400000000',
     email: '',
-    availability: 'Outside PCYC Hornsby - Tuesday 7:15-8:15pm (Adult Class)',
+    availability: 'Hornsby Uniting Church - Tuesday 7:00-8:00pm (Adult Class)',
     message: 'I am a complete beginner',
     howHeard: 'Google',
     sourcePage: '/kungfu-classes-adults-hornsby.html'

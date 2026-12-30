@@ -237,3 +237,12 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Enrolment page: photos sit below the form on mobile, above it on desktop */
+.enroll-photos { margin-top: 1.25rem; }
+@media (min-width: 768px) {
+  .enroll-photos { margin-top: 0; order: -1; }
+}
+/* Keep a focused field clear of the fixed header and sticky contact bar */
+html:has(#enroll-wizard) { scroll-padding-bottom: 7rem; }
+#enroll-wizard input { scroll-margin-top: 6rem; }

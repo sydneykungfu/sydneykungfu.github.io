@@ -10,33 +10,50 @@ meta:
 
   <!-- Enroll Section -->
   <div class="max-w-3xl mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold mb-6">Kung Fu Classes Sydney – Book a Free Trial</h1>
+    <p class="text-sm mb-3">
+      <a href="/zh/enroll.html" class="text-blue-600 hover:underline">繁</a> |
+      <a href="/zh-CN/enroll.html" class="text-blue-600 hover:underline">簡</a> |
+      <a href="/enroll.html" class="text-blue-600 hover:underline">EN</a>
+    </p>
+    <h1 class="text-3xl font-bold mb-4">Kung Fu Classes Sydney – Book a Free Trial</h1>
 
-    <p class="text-lg mb-6">
-      Tse Kung Fu Academy teaches traditional <strong>Choy Lee Fut</strong> and <strong>Choi Mok Pai</strong> Kung Fu in Sydney for adults, kids, and families. Classes run on Saturdays in Marsfield and Tuesday evenings in Hornsby — no experience needed. Your <strong>first class is completely free</strong>, no payment information required.
+    <p class="text-lg mb-3">
+      Traditional Choy Lee Fut kung fu for kids, youth and adults in Marsfield and Hornsby. No experience needed. <strong>Your first class is free</strong>, no payment information required.
+    </p>
+    <p class="font-semibold mb-6">
+      Parent &amp; child classes, back to back, Tue &amp; Sat · <span lang="zh-Hant">親子同日上堂</span>
     </p>
 
-    <div class="mb-8">
-      <div class="rounded-lg overflow-hidden aspect-square">
-        <div id="slideshow-track" class="flex h-full transition-transform duration-300 ease-in-out">
-          <img src="/assets/images/hero-images/kid_class_square.webp"
-               alt="Kids kung fu class at Marsfield Park Sydney"
-               class="flex-shrink-0 w-full h-full object-cover"
-               width="875" height="875" fetchpriority="high">
-          <img src="/assets/images/hero-images/kung-fu-kid-class-waitara-square.webp"
-               alt="Kids kung fu class at Waitara Sydney"
-               class="flex-shrink-0 w-full h-full object-cover"
-               width="800" height="768" loading="lazy">
-          <img src="/assets/images/hero-images/adult_class_group_photo_aimodified.webp"
-               alt="Adult kung fu class Sydney"
-               class="flex-shrink-0 w-full h-full object-cover"
-               width="896" height="896" loading="lazy">
-        </div>
+    <!-- Mobile: form first. Desktop: photos first (.enroll-photos in styles.css) -->
+    <div class="flex flex-col">
+      <div>
+        <h2 id="enroll-form" class="text-2xl font-bold mb-4" style="scroll-margin-top: 5rem">Book Your Free Trial Class</h2>
+
+        {% include enroll-wizard.html %}
       </div>
-      <div class="flex justify-center gap-3 mt-3" id="ss-dots">
-        <button class="w-2 h-2 rounded-full bg-red-600" aria-label="Photo 1"></button>
-        <button class="w-2 h-2 rounded-full bg-red-200" aria-label="Photo 2"></button>
-        <button class="w-2 h-2 rounded-full bg-red-200" aria-label="Photo 3"></button>
+
+      <div class="enroll-photos mb-8">
+        <div class="rounded-lg overflow-hidden aspect-square">
+          <div id="slideshow-track" class="flex h-full transition-transform duration-300 ease-in-out">
+            <img src="/assets/images/hero-images/kid_class_square.webp"
+                 alt="Kids kung fu class at Marsfield Park Sydney"
+                 class="flex-shrink-0 w-full h-full object-cover"
+                 width="875" height="875" fetchpriority="high">
+            <img src="/assets/images/hero-images/kids-kung-fu-punch-drill-sydney-square.webp"
+                 alt="Kids practising punches at an indoor kung fu class in Sydney"
+                 class="flex-shrink-0 w-full h-full object-cover"
+                 width="1000" height="1000" loading="lazy">
+            <img src="/assets/images/hero-images/adult_class_group_photo_aimodified.webp"
+                 alt="Adult kung fu class Sydney"
+                 class="flex-shrink-0 w-full h-full object-cover"
+                 width="896" height="896" loading="lazy">
+          </div>
+        </div>
+        <div class="flex justify-center gap-3 mt-3" id="ss-dots">
+          <button class="w-2 h-2 rounded-full bg-red-600" aria-label="Photo 1"></button>
+          <button class="w-2 h-2 rounded-full bg-red-200" aria-label="Photo 2"></button>
+          <button class="w-2 h-2 rounded-full bg-red-200" aria-label="Photo 3"></button>
+        </div>
       </div>
     </div>
     <script>
@@ -59,10 +76,6 @@ meta:
       })();
     </script>
 
-    <h2 id="enroll-form" class="text-2xl font-bold mb-4" style="scroll-margin-top: 5rem">Book Your Free Trial Class</h2>
-
-    {% include enroll-wizard.html %}
-
     <p class="text-lg mt-8 mb-2">
       <strong>Private lessons</strong> <a href="private-lesson.html" class="text-blue-600">see private lesson details.</a>
     </p>
@@ -70,7 +83,6 @@ meta:
       <strong>Online private classes</strong> are also available in <a href="online-private-class.html" class="text-blue-600">here</a>.
     </p>
 
-    <!-- PLACEHOLDER TESTIMONIAL — replace quote and attribution before go-live -->
     <figure class="bg-white border-l-4 border-red-600 rounded-lg shadow-sm px-6 py-5 mb-8 mt-8">
       <blockquote class="text-gray-700 text-lg italic mb-3">
         "My son has been training here for three months and the change has been incredible. He's more confident, more focused at school, and he actually looks forward to Saturday mornings. Sifu Angus is patient with the kids and genuinely cares about their progress."
@@ -99,7 +111,7 @@ meta:
       </div>
       <div>
         <h3 class="font-bold text-lg mb-1">Where are classes held?</h3>
-        <p class="text-gray-700">Saturday classes are at Marsfield Park, NSW 2122. The Tuesday 6pm kids class is held indoors (timber floor) at Hornsby Uniting Church. The Tuesday 7:15pm adult class is held outside PCYC Hornsby, NSW 2077.</p>
+        <p class="text-gray-700">Saturday classes are at Marsfield Park, NSW 2122. Tuesday classes are held indoors (timber floor) at Hornsby Uniting Church, NSW 2077: kids at 6pm and adults at 7pm.</p>
       </div>
       <div>
         <h3 class="font-bold text-lg mb-1">What age groups do you cater for?</h3>
@@ -146,7 +158,7 @@ meta:
         "name": "Where are classes held?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Saturday classes are at Marsfield Park, NSW 2122. The Tuesday 6pm kids class is held indoors (timber floor) at Hornsby Uniting Church. The Tuesday 7:15pm adult class is held outside PCYC Hornsby, NSW 2077."
+          "text": "Saturday classes are at Marsfield Park, NSW 2122. Tuesday classes are held indoors (timber floor) at Hornsby Uniting Church, NSW 2077: kids at 6pm and adults at 7pm."
         }
       },
       {
