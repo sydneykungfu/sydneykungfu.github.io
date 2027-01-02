@@ -658,7 +658,7 @@
               "Remarks": "（跟陳耀墀學習）",
               "students": [
                 {
-                  "generation": 4,
+                  "generation": 5,
                   "Mandarin Name": "",
                   "Cantonese Name": null,
                   "Chinese Name": "陳昌棉",
@@ -666,7 +666,7 @@
                   "students": []
                 },
                 {
-                  "generation": 4,
+                  "generation": 5,
                   "Mandarin Name": "",
                   "Cantonese Name": null,
                   "Chinese Name": "董德強",
@@ -674,7 +674,7 @@
                   "students": []
                 },
                 {
-                  "generation": 4,
+                  "generation": 5,
                   "Mandarin Name": "",
                   "Cantonese Name": null,
                   "Chinese Name": "洪永興",
@@ -682,7 +682,7 @@
                   "students": []
                 },
                 {
-                  "generation": 4,
+                  "generation": 5,
                   "Mandarin Name": "",
                   "Cantonese Name": null,
                   "Chinese Name": "梁棉炫",
@@ -933,14 +933,6 @@
               "generation": 4,
               "Mandarin Name": "",
               "Cantonese Name": null,
-              "Chinese Name": "區漢泉",
-              "Remarks": "（跟陳耀墀學習）",
-              "students": []
-            },
-            {
-              "generation": 4,
-              "Mandarin Name": "",
-              "Cantonese Name": null,
               "Chinese Name": "梁梅溪",
               "Remarks": "",
               "students": []
@@ -1059,7 +1051,7 @@
                   "Remarks": "",
                   "students": [
                     {
-                      "generation": 5,
+                      "generation": 6,
                       "Mandarin Name": "Chen Jia Xing",
                       "Cantonese Name": "Chan Ka Sing",
                       "Chinese Name": "陳家星",
@@ -1108,7 +1100,7 @@
                   "Remarks": "",
                   "students": [
                     {
-                      "generation": 5,
+                      "generation": 6,
                       "Mandarin Name": "Chen Bing Lin",
                       "Cantonese Name": "Chan Bing Lam",
                       "Chinese Name": "陳炳林",
@@ -1116,7 +1108,7 @@
                       "students": []
                     },
                     {
-                      "generation": 5,
+                      "generation": 6,
                       "Mandarin Name": "Chen Bing Gui",
                       "Cantonese Name": "Chan Bing Gwai",
                       "Chinese Name": "陳炳貴",
@@ -1124,7 +1116,7 @@
                       "students": []
                     },
                     {
-                      "generation": 5,
+                      "generation": 6,
                       "Mandarin Name": "Huang Jiang",
                       "Cantonese Name": "Wong Gong",
                       "Chinese Name": "黃江",
@@ -2706,8 +2698,8 @@
               "generation": 4,
               "Mandarin Name": "",
               "Cantonese Name": null,
-              "Chinese Name": "陳國",
-              "Remarks": "榮",
+              "Chinese Name": "陳國榮",
+              "Remarks": "",
               "students": []
             },
             {
@@ -3392,14 +3384,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "generation": 5,
-                  "Mandarin Name": "",
-                  "Cantonese Name": null,
-                  "Chinese Name": "遊樹培",
-                  "Remarks": "",
-                  "students": []
                 },
                 {
                   "generation": 5,
@@ -4885,14 +4869,6 @@
         },
         {
           "generation": 3,
-          "Mandarin Name": "",
-          "Cantonese Name": null,
-          "Chinese Name": "張洪",
-          "Remarks": "",
-          "students": []
-        },
-        {
-          "generation": 3,
           "Mandarin Name": "Lei Can",
           "Cantonese Name": "Lui Chaun",
           "Chinese Name": "雷燦",
@@ -4984,25 +4960,9 @@
         },
         {
           "generation": 3,
-          "Mandarin Name": "",
-          "Cantonese Name": null,
-          "Chinese Name": "趙吉阮",
-          "Remarks": "",
-          "students": []
-        },
-        {
-          "generation": 3,
           "Mandarin Name": "Zhang Hong",
           "Cantonese Name": "Jeung Hung",
           "Chinese Name": "張洪",
-          "Remarks": "",
-          "students": []
-        },
-        {
-          "generation": 3,
-          "Mandarin Name": "",
-          "Cantonese Name": null,
-          "Chinese Name": "錦劉忠",
           "Remarks": "",
           "students": []
         },
@@ -5866,14 +5826,6 @@
                   "generation": 5,
                   "Mandarin Name": "",
                   "Cantonese Name": null,
-                  "Chinese Name": "餘清",
-                  "Remarks": "/余清",
-                  "students": []
-                },
-                {
-                  "generation": 5,
-                  "Mandarin Name": "",
-                  "Cantonese Name": null,
                   "Chinese Name": "黃啟",
                   "Remarks": "",
                   "students": []
@@ -6001,7 +5953,7 @@
                       "Remarks": "",
                       "students": [
                         {
-                          "generation": 6,
+                          "generation": 7,
                           "Mandarin Name": "",
                           "Cantonese Name": null,
                           "Chinese Name": "曾憲權",
@@ -6009,7 +5961,7 @@
                           "students": []
                         },
                         {
-                          "generation": 6,
+                          "generation": 7,
                           "Mandarin Name": "",
                           "Cantonese Name": null,
                           "Chinese Name": "王雄莊",
@@ -6017,7 +5969,7 @@
                           "students": []
                         },
                         {
-                          "generation": 6,
+                          "generation": 7,
                           "Mandarin Name": "",
                           "Cantonese Name": null,
                           "Chinese Name": "陳子允",
@@ -6101,7 +6053,7 @@
                       "Remarks": "",
                       "students": [
                         {
-                          "generation": 6,
+                          "generation": 7,
                           "Mandarin Name": "",
                           "Cantonese Name": null,
                           "Chinese Name": "曾憲權",
@@ -6150,31 +6102,7 @@
                   "generation": 5,
                   "Mandarin Name": "",
                   "Cantonese Name": null,
-                  "Chinese Name": "黃啟",
-                  "Remarks": "",
-                  "students": []
-                },
-                {
-                  "generation": 5,
-                  "Mandarin Name": "",
-                  "Cantonese Name": null,
                   "Chinese Name": "余清",
-                  "Remarks": "",
-                  "students": []
-                },
-                {
-                  "generation": 5,
-                  "Mandarin Name": "",
-                  "Cantonese Name": null,
-                  "Chinese Name": "周慶",
-                  "Remarks": "",
-                  "students": []
-                },
-                {
-                  "generation": 5,
-                  "Mandarin Name": "",
-                  "Cantonese Name": null,
-                  "Chinese Name": "陳年柏",
                   "Remarks": "",
                   "students": []
                 },
