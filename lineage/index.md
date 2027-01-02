@@ -19,6 +19,8 @@ meta:
     Please credit sydneykungfu.au when sharing content.
 </section>
 
+{% include online-lesson-banner.html text="Learn Choy Lee Fut one-on-one with Sifu Angus, live on Google Meet. $70 AUD." %}
+
 <!-- Sticky filter: no mb-8 here, and ensure it's not inside a parent with margin/padding -->
 <div class="sticky z-20 bg-white bg-opacity-95 border-b border-gray-200 py-4" style="top: 76px">
   <input id="lineage-filter" type="text" placeholder="Filter by name..." class="border border-gray-300 rounded px-3 py-2 w-full text-xl" />

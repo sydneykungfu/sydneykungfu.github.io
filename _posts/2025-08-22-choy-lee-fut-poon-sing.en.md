@@ -6,6 +6,7 @@ lang: en
 alt:
   lang: zh-hk
   url: /blog/choy-lee-fut-poon-sing.zh-hk.html
+online_offer: "Learn Choy Lee Fut live online, one-on-one with Sifu Angus. $70 AUD."
 canonical: true
 meta:
   description: "Poon Sing 師傅, a Choy Lee Fut 蔡李佛 martial arts master, has carried forward over forty years of kung fu tradition, diligently teaching his students with a balance of hardness and softness, deeply respected across the Chinese martial arts community."

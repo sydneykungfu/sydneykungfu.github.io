@@ -32,23 +32,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const choyleefutHistoryLink = document.getElementById('choyleefut-history-link');
             const faqLink = document.getElementById('faq-link');
             
-            if (location.pathname.includes('/zh') || location.pathname.includes('/zh-CN')) {
-                homeLink.href = 'index.html';
-                enrollLink.href = 'enroll.html';
-                localClassLink.href = 'index.html#schedule';
-                aboutSifuAngusLink.href = 'about-sifu-angus.html';
-                contactLink.href = 'index.html#contact';
-                choyleefutHistoryLink.href = 'choyleefut-history.html';
-                faqLink.href = 'index.html#faq';
-            } else {
-                homeLink.href = '/index.html';
-                enrollLink.href = '/enroll.html';
-                localClassLink.href = '/index.html#schedule';
-                aboutSifuAngusLink.href = '/about-sifu-angus.html';
-                contactLink.href = '/index.html#contact';
-                choyleefutHistoryLink.href = '/choyleefut-history.html';
-                faqLink.href = '/index.html#faq';
-            }
+            // Absolute paths, so links also work from subfolders such as /zh/blog/
+            const langMatch = location.pathname.match(/^\/zh(-CN)?\//);
+            const base = langMatch ? langMatch[0] : '/';
+            homeLink.href = base + 'index.html';
+            enrollLink.href = base + 'enroll.html';
+            localClassLink.href = base + 'index.html#schedule';
+            aboutSifuAngusLink.href = base + 'about-sifu-angus.html';
+            contactLink.href = base + 'index.html#contact';
+            choyleefutHistoryLink.href = base + 'choyleefut-history.html';
+            faqLink.href = base + 'index.html#faq';
 
         });
 });

@@ -1,14 +1,41 @@
-<!-- One-step free trial booking form (used on the Hornsby adult page).
+<!-- One-step free trial booking form (used on the Hornsby adult and Marsfield pages).
      The full enrolment stays in enroll-wizard.html. Posts to the same Apps Script with formType "trial". -->
 <div id="enroll-form" class="trial-form bg-white rounded-lg shadow-sm p-6 mb-3">
   <form id="trial-form" novalidate>
+    {% if include.class_options %}
+    <!-- class_options: "label=value" pairs separated by "|"; values match the availability values in enroll-wizard.html -->
+    {% assign class_options = include.class_options | split: "|" %}
+    <div class="mb-4">
+      <label class="block font-semibold mb-1" for="trialClass">Class *</label>
+      <select id="trialClass" name="availability" class="w-full border border-gray-300 rounded px-3 py-2 bg-white">
+        {% for option in class_options %}{% assign pair = option | split: "=" %}<option value="{{ pair[1] }}">{{ pair[0] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% else %}
     <input type="hidden" name="availability" value="{{ include.availability | default: 'Hornsby Uniting Church - Tuesday 7:00-8:00pm (Adult Class)' }}">
+    {% endif %}
 
     <div class="mb-4">
-      <label class="block font-semibold mb-1" for="trialName">Name *</label>
+      <label class="block font-semibold mb-1" for="trialName"><span id="trialNameLabel">Name</span> *</label>
       <input type="text" id="trialName" name="learnerName" autocomplete="name" required class="w-full border border-gray-300 rounded px-3 py-2">
       <p class="trial-error hidden text-red-600 text-sm mt-1">Please enter your name</p>
     </div>
+    {% if include.class_options %}
+    <!-- Shown by trial-form.js when a "(Kid Class)" option is picked -->
+    <div id="trial-child-fields" class="hidden">
+      <div class="mb-4">
+        <label class="block font-semibold mb-1" for="trialChildName">Child's name *</label>
+        <input type="text" id="trialChildName" name="childName" autocomplete="off" class="w-full border border-gray-300 rounded px-3 py-2">
+        <p class="trial-error hidden text-red-600 text-sm mt-1">Please enter your child's name</p>
+      </div>
+      <div class="mb-4">
+        <label class="block font-semibold mb-1" for="trialChildAge">Child's age *</label>
+        <input type="number" id="trialChildAge" name="childAge" min="6" max="14" inputmode="numeric" autocomplete="off" class="w-full border border-gray-300 rounded px-3 py-2">
+        <p class="trial-error hidden text-red-600 text-sm mt-1">Please enter an age from 6 to 14</p>
+      </div>
+    </div>
+    {% endif %}
     <div class="mb-4">
       <label class="block font-semibold mb-1" for="trialMobile">Mobile *</label>
       <input type="tel" id="trialMobile" name="contactNo" inputmode="tel" autocomplete="tel" required class="w-full border border-gray-300 rounded px-3 py-2">

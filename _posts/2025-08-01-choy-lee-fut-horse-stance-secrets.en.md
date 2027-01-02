@@ -6,6 +6,7 @@ lang: en
 alt:
   lang: zh-hk
   url: /blog/choy-lee-fut-horse-stance-secrets.zh-hk.html
+online_offer: "Get your horse stance corrected live, one-on-one with Sifu Angus. $70 AUD."
 canonical: true
 meta:
   description: "Master Lee Koon Hung demonstrates the essential horse stance secrets of Choy Lee Fut 蔡李佛 Kung Fu. Learn the five fundamental stances: Sei Ping Maa 四平馬, Zi Ng Maa 子午馬, Diu Maa 吊馬, Gwaai Maa 拐馬, and Tau Maa 偷馬. Discover proper stance training, balance techniques, and power generation methods for authentic martial arts development."
