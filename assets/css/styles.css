@@ -1,4 +1,4 @@
-@media (max-width: 768px) {
+@media (max-width: 1279px) {
     #menu {
       background-color: rgba(0, 0, 0, 0.9); /* Dark background for mobile menu */
       position: absolute;
@@ -7,6 +7,8 @@
       right: 0;
       padding: 1rem;
       z-index: 1000;
+      max-height: calc(100vh - 4.5rem); /* Scroll inside the menu on short phones */
+      overflow-y: auto;
     }
 
     #menu a {

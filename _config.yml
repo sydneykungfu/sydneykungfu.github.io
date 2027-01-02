@@ -4,3 +4,19 @@ plugins:
   - jekyll-sitemap
 exclude:
   - CLAUDE.md
+  - docs
+  - apps-script
+# Served, but kept out of sitemap.xml (these files have no front matter of their own)
+defaults:
+  - scope:
+      path: "includes"
+    values:
+      sitemap: false
+  - scope:
+      path: "assets/data"
+    values:
+      sitemap: false
+  - scope:
+      path: "online-private-class-booking-done.html"
+    values:
+      sitemap: false

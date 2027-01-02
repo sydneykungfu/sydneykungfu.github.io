@@ -6,6 +6,7 @@ lang: zh-hk
 alt:
   lang: en
   url: /blog/choy-lee-fut-poon-sing.en.html
+online_offer: "想學蔡李佛？謝師傅網上一對一即時教授，每堂 $70 澳元。"
 canonical: /blog/choy-lee-fut-poon-sing.en.html
 meta:
   description: "潘城師傅，蔡李佛拳術大師，四十餘載武術傳承，悉心教授徒弟，融合剛柔勁力，弘揚中華武術精髓，身兼多項國術職務，國術界備受尊敬。"

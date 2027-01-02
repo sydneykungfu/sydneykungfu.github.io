@@ -1,10 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /online-private-class-booking-done.html
-Disallow: /childcare-class.html
-Disallow: /class-content.html
-Disallow: /zh/class-content.html
-Disallow: /zh-CN/class-content.html
 
 User-agent: GPTBot
 Disallow: /childcare-class.html

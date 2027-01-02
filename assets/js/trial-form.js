@@ -12,6 +12,24 @@
       email: form.querySelector('[name="email"]')
     };
 
+    // Only on forms with a class picker: kids classes also ask for the child's name and age.
+    var classSelect = form.querySelector('select[name="availability"]');
+    var childFields = document.getElementById('trial-child-fields');
+
+    function isKidClass() {
+      return !!classSelect && classSelect.value.indexOf('(Kid Class)') !== -1;
+    }
+
+    function updateChildFields() {
+      childFields.classList.toggle('hidden', !isKidClass());
+      document.getElementById('trialNameLabel').textContent = isKidClass() ? 'Parent/guardian name' : 'Name';
+    }
+
+    if (classSelect) {
+      classSelect.addEventListener('change', updateChildFields);
+      updateChildFields();
+    }
+
     function check(input, ok) {
       var errorEl = input.parentNode.querySelector('.trial-error');
       errorEl.classList.toggle('hidden', ok);
@@ -21,10 +39,17 @@
     function validate() {
       var email = fields.email.value.trim();
       var ok = check(fields.name, fields.name.value.trim().length > 0);
+      if (isKidClass()) {
+        var age = Number(value('childAge'));
+        ok = check(form.querySelector('[name="childName"]'), value('childName') !== '') && ok;
+        ok = check(form.querySelector('[name="childAge"]'), age >= 6 && age <= 14) && ok;
+      }
       ok = check(fields.mobile, fields.mobile.value.replace(/\D/g, '').length >= 8) && ok;
       ok = check(fields.email, email === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
       if (!ok) {
-        var firstError = form.querySelector('.trial-error:not(.hidden)');
+        var firstError = Array.prototype.find.call(form.querySelectorAll('.trial-error:not(.hidden)'), function (el) {
+          return el.offsetParent !== null; // skip errors inside hidden child fields
+        });
         firstError.parentNode.querySelector('input').focus();
       }
       return ok;
@@ -32,6 +57,13 @@
 
     function value(name) {
       return form.querySelector('[name="' + name + '"]').value.trim();
+    }
+
+    // The child's details go in the message, so the Apps Script and sheet need no extra columns.
+    function messageText() {
+      if (!isKidClass()) return value('message');
+      var child = 'Child: ' + value('childName') + ', age ' + value('childAge');
+      return value('message') ? child + '. ' + value('message') : child;
     }
 
     function cameFromGoogleAds() {
@@ -55,7 +87,7 @@
         learnerName: value('learnerName'),
         email: value('email'),
         contactNo: value('contactNo'),
-        message: value('message'),
+        message: messageText(),
         ageRange: '',
         parentGuardianName: '',
         parentGuardianContact: '',

@@ -66,6 +66,11 @@ layout: default
     </section>
     {% endif %}
 
+    {% if page.online_offer %}
+    {% if page.lang == 'zh-hk' %}{% assign offer_lang = 'zh' %}{% else %}{% assign offer_lang = 'en' %}{% endif %}
+    {% include online-lesson-banner.html text=page.online_offer lang=offer_lang %}
+    {% endif %}
+
     <section class="text-center mt-4">
       {% if page.lang == 'zh-hk' %}
       <p class="mt-8"><a href="/zh/enroll.html" class="bg-red-600 px-6 py-3 rounded font-semibold hover:bg-red-700" style="color: white !important;">預約免費體驗課（本地）</a></p>
