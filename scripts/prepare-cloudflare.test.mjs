@@ -50,16 +50,62 @@ test('rejects more than 2000 rules', () => {
   assert.throws(() => prepare(dir), /2000/);
 });
 
-test('hides only the workers.dev address from search engines', () => {
+// _headers as { pattern: [lines] }
+const headers = () => Object.fromEntries(read('_headers').trim().split('\n\n').map((block) => {
+  const [pattern, ...lines] = block.split('\n');
+  return [pattern, lines.map((l) => l.trim())];
+}));
+const typed = (type) => ['! Content-Type', `Content-Type: ${type}`];
+
+test('sends security headers everywhere', () => {
   prepare(dir);
-  const [site, testHost] = read('_headers').split('\n\n');
-  assert.match(site, /^\/\*\n/);
-  for (const h of [
+  assert.deepEqual(headers()['/*'], [
     'Strict-Transport-Security: max-age=31536000',
     'X-Content-Type-Options: nosniff',
     'X-Frame-Options: SAMEORIGIN',
     'Referrer-Policy: strict-origin-when-cross-origin',
-  ]) assert.ok(site.includes(h));
-  assert.ok(!site.includes('noindex'));
-  assert.match(testHost, /^https:\/\/sydneykungfu\.rapid-union-88f3\.workers\.dev\/\*\n {2}X-Robots-Tag: noindex/);
+  ]);
+});
+
+test('hides only the workers.dev address from search engines', () => {
+  prepare(dir);
+  const hidden = Object.entries(headers()).filter(([, lines]) => lines.some((l) => l.includes('noindex')));
+  assert.deepEqual(hidden, [['https://sydneykungfu.rapid-union-88f3.workers.dev/*', ['X-Robots-Tag: noindex']]]);
+});
+
+test('labels every page address as UTF-8', () => {
+  prepare(dir);
+  for (const p of ['/', '/*/', '/:page', '/blog/:page']) {
+    assert.deepEqual(headers()[p], typed('text/html; charset=utf-8'), p);
+  }
+  assert.deepEqual(headers()['/*.css'], typed('text/css; charset=utf-8'));
+  assert.deepEqual(headers()['/*.js'], typed('text/javascript; charset=utf-8'));
+});
+
+test('keeps the right type for other files next to the home page', () => {
+  for (const f of ['llms.txt', 'sitemap.xml']) writeFileSync(join(dir, f), 'x');
+  prepare(dir);
+  assert.deepEqual(headers()['/llms.txt'], typed('text/plain; charset=utf-8'));
+  assert.deepEqual(headers()['/sitemap.xml'], typed('application/xml'));
+});
+
+test('rejects a file next to the home page whose type is unknown', () => {
+  writeFileSync(join(dir, 'clip.xyz'), 'x');
+  assert.throws(() => prepare(dir), /clip\.xyz/);
+});
+
+test('in a folder that mixes pages and other files, labels only the pages', () => {
+  mkdirSync(join(dir, 'data'));
+  for (const f of ['data/raw.html', 'data/list.json']) writeFileSync(join(dir, f), 'x');
+  prepare(dir);
+  assert.deepEqual(headers()['/data/raw'], typed('text/html; charset=utf-8'));
+  assert.deepEqual(headers()['/data/raw.html'], typed('text/html; charset=utf-8'));
+  assert.ok(!('/data/:page' in headers()));
+});
+
+test('rejects more than 100 header rules', () => {
+  mkdirSync(join(dir, 'data'));
+  writeFileSync(join(dir, 'data/list.json'), 'x');
+  for (let n = 0; n < 60; n++) writeFileSync(join(dir, `data/p${n}.html`), 'x');
+  assert.throws(() => prepare(dir), /header rules/);
 });
