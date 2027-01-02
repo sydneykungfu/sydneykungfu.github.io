@@ -1,0 +1,11 @@
+{
+  "name": "sydneykungfu",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./_site",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}
