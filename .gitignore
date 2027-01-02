@@ -7,10 +7,12 @@ _site/
 # Bundler
 .bundle/
 vendor/
-Gemfile.lock
 
 # Node
 node_modules/
+
+# Cloudflare
+.wrangler/
 
 # macOS
 .DS_Store

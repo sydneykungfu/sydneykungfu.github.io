@@ -4,7 +4,8 @@
   "description": "## Update tailwind.min.css",
   "main": "tailwind.config.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "build:cloudflare": "bundle install && bundle exec jekyll build && node scripts/prepare-cloudflare.mjs",
     "build:css": "npx tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.min.css --minify",
     "watch:css": "npx tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.min.css --watch"
   },
@@ -21,9 +22,8 @@
   "homepage": "https://github.com/sydneykungfu/sydneykungfu.github.io#readme",
   "devDependencies": {
     "concurrently": "^9.2.0",
+    "mcp-server-gsc": "^0.2.0",
     "tailwindcss": "^2.2.19",
-    "mcp-server-gsc": "^0.2.0"
-  },
-  "dependencies": {
+    "wrangler": "^4.177.0"
   }
 }

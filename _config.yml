@@ -6,6 +6,8 @@ exclude:
   - CLAUDE.md
   - docs
   - apps-script
+  - scripts
+  - wrangler.jsonc
 # Served, but kept out of sitemap.xml (these files have no front matter of their own)
 defaults:
   - scope:
