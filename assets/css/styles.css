@@ -155,10 +155,7 @@ html {
   font-weight: 700;
   color: #1f2937;
 }
-.contact-btn--wa,
-.trial-form__wa { background: #15803d; border-color: #15803d; color: #fff; }
-
-.trial-form { scroll-margin-top: 9.5rem; }
+.contact-btn--wa { background: #15803d; border-color: #15803d; color: #fff; }
 
 .lightbox {
   position: fixed;

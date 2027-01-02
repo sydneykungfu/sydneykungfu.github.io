@@ -1,8 +1,7 @@
 # Apps Script webhook
 
 `Code.gs` is the source of truth for the Google Apps Script Web App that the
-enrollment form (`enroll-wizard.html` / `enroll-form.js`), the free trial form
-(`trial-form.html` / `trial-form.js`) and the class-request form
+enrollment form (`enroll-wizard.html` / `enroll-form.js`) and the class-request form
 (`request-class-form.html` / `request-class-form.js`) POST to. It's tracked here for
 history and review, but **deployed manually** — no `clasp`, no CI.
 
@@ -23,10 +22,9 @@ history and review, but **deployed manually** — no `clasp`, no CI.
 - Class-request submissions (`request-a-class.html`, sent with `formType:
   'class-request'`) append to a separate **Class Requests** sheet tab (created
   automatically on first submission) and also email `NOTIFY_EMAIL`.
-- Free trial bookings (`trial-form.html` on the Hornsby adult and Marsfield pages, sent with
-  `formType: 'trial'`) only require `learnerName` and `contactNo`. They append to a
-  separate **Trial Bookings** sheet tab (created automatically on first submission)
-  and email `NOTIFY_EMAIL`. For a kids class, the child's name and age are added to the
-  start of `message`.
+- Free trial bookings (`formType: 'trial'`) are no longer sent: the short trial form was
+  removed and the trial pages now use `enroll-wizard.html`. The handler stays in `Code.gs`
+  but is unused. It appends to a separate **Trial Bookings** sheet tab and emails
+  `NOTIFY_EMAIL`.
 - All paths share the same honeypot spam check, logging suspected spam to the
   **Suspected Spam** tab instead of processing it.

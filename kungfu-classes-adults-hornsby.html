@@ -72,9 +72,15 @@ meta:
   <!-- Enrollment Section -->
   <section id="enroll" class="py-10 bg-gray-100">
     <div class="container mx-auto px-4 md:px-6 max-w-xl">
-      <h2 class="text-2xl font-bold mb-2">Book your free class</h2>
+      <h2 id="enroll-form" class="text-2xl font-bold mb-2" style="scroll-margin-top: 5rem">Book your free class</h2>
       <p class="text-gray-700 mb-4">Tuesday 7:00&ndash;8:00pm &middot; Hornsby Uniting Church</p>
-      {% include trial-form.html %}
+      {% include enroll-wizard.html %}
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var opt = document.querySelector('input[name="availability"][value="Hornsby Uniting Church - Tuesday 7:00-8:00pm (Adult Class)"]');
+          if (opt) opt.checked = true;
+        });
+      </script>
 
       <div class="mt-6">
         <p class="text-sm text-gray-600 text-center mb-2">Rather ask a question first? Message Sifu Angus:</p>
